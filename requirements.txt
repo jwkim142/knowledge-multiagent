@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+numpy>=1.24
+
+# LLM 공급자 — 둘 중 쓰는 것만 있으면 됨 (둘 다 넣어도 무방)
+anthropic>=0.40
+openai>=1.40
+
+# 선택: 신경망 다국어 임베딩(로컬). 미설치 시 OpenAI 임베딩 또는 내장 TF-IDF 로 대체.
+# pip install sentence-transformers

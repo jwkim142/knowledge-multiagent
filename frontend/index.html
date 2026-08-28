@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>지식 축적 · 멀티에이전트 시스템</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>지식 축적 · 멀티에이전트 시스템</h1>
+    <div id="health" class="health"></div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="ask" class="active">질의</button>
+    <button data-tab="kb">지식베이스</button>
+    <button data-tab="proc">업무</button>
+    <button data-tab="err">오류 신고</button>
+    <button data-tab="admin">관리자</button>
+  </nav>
+
+  <main>
+    <!-- 질의 -->
+    <section id="tab-ask" class="tab active">
+      <div class="card">
+        <label>알고 싶은 내용</label>
+        <textarea id="ask-input" rows="3" placeholder="예) 우리 회사 휴가 신청 절차는?"></textarea>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="ask-forcenew" /> 기존 무시하고 새로 수집</label>
+          <button id="ask-btn" class="primary">질의</button>
+        </div>
+      </div>
+      <div id="ask-result"></div>
+    </section>
+
+    <!-- 지식베이스 -->
+    <section id="tab-kb" class="tab">
+      <div class="card">
+        <div class="row">
+          <input id="kb-search" placeholder="지식 검색 (임베딩 유사도)" />
+          <select id="kb-status">
+            <option value="">전체(활성+검토대기)</option>
+            <option value="active">활성</option>
+            <option value="needs_review">검토 대기</option>
+            <option value="archived">보관(이전 버전)</option>
+            <option value="rejected">반려</option>
+          </select>
+          <button id="kb-search-btn">검색</button>
+        </div>
+      </div>
+      <div id="kb-list"></div>
+      <div id="kb-detail"></div>
+    </section>
+
+    <!-- 업무 -->
+    <section id="tab-proc" class="tab">
+      <div class="grid2">
+        <div class="card">
+          <h3>업무 정의</h3>
+          <label>업무명</label>
+          <input id="p-name" placeholder="예) 주간 보고서 초안 작성" />
+          <label>설명</label>
+          <input id="p-desc" placeholder="이 업무가 하는 일" />
+          <label>입력 필드</label>
+          <div id="p-fields"></div>
+          <button id="p-addfield" class="ghost">+ 필드 추가</button>
+          <label>업무 지침 (에이전트 프롬프트)</label>
+          <textarea id="p-instruction" rows="4" placeholder="입력값을 어떻게 처리할지 설명"></textarea>
+          <button id="p-create" class="primary">업무 생성</button>
+          <div id="p-create-result"></div>
+        </div>
+        <div class="card">
+          <h3>업무 목록</h3>
+          <div id="p-list"></div>
+        </div>
+      </div>
+      <div id="p-run"></div>
+    </section>
+
+    <!-- 오류 신고 -->
+    <section id="tab-err" class="tab">
+      <div class="card">
+        <label>오류 내용</label>
+        <textarea id="e-desc" rows="3" placeholder="어떤 동작에서 무엇이 잘못됐는지"></textarea>
+        <label>상황/화면 (선택)</label>
+        <input id="e-ctx" placeholder="예) 질의 탭에서 '변경' 눌렀을 때" />
+        <button id="e-submit" class="primary">신고 접수</button>
+        <p class="muted">접수 시 진단 에이전트가 원인 가설을 붙여 <b>관리자 검토 대기</b>로 등록합니다. 코드는 자동 수정되지 않습니다.</p>
+      </div>
+      <div id="e-result"></div>
+      <div class="card"><h3>내 신고 내역</h3><div id="e-list"></div></div>
+    </section>
+
+    <!-- 관리자 -->
+    <section id="tab-admin" class="tab">
+      <div class="card">
+        <div class="row">
+          <input id="admin-token" type="password" placeholder="관리자 토큰 (기본: admin)" />
+          <button id="admin-load" class="primary">불러오기</button>
+        </div>
+        <p class="muted">토큰은 이 브라우저에만 저장됩니다.</p>
+      </div>
+      <div class="card">
+        <h3>지식 검토 큐 (신뢰도 낮음 / 수집 실패)</h3>
+        <div id="admin-kb"></div>
+      </div>
+      <div class="card">
+        <h3>오류 리포트</h3>
+        <div class="row"><select id="admin-err-filter">
+          <option value="pending">대기</option>
+          <option value="approved">승인</option>
+          <option value="applied">적용됨</option>
+          <option value="rejected">반려</option>
+          <option value="">전체</option>
+        </select><button id="admin-err-refresh">새로고침</button></div>
+        <div id="admin-err"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
